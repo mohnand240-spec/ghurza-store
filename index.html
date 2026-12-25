@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>غُرزة — حقائب كروشيه مشغولة باليد</title>
+  <meta name="description" content="متجر غُرزة لحقائب الكروشيه اليدوية المصنوعة من القطن المصري الطبيعي بتصاميم هادئة وألوان دافئة تناسب كل يوم." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232E241E'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='serif' font-size='34' fill='%23FAF6F0'%3E%D8%BA%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Admin Active Bar (shown only when owner logs in) -->
+  <div id="admin-bar" class="admin-bar" hidden>
+    <div class="container admin-bar-inner">
+      <div class="admin-bar-status">
+        <span class="status-dot"></span>
+        <span>مرحباً <strong id="admin-bar-name">مريم</strong> — وضع إدارة المتجر مفعّل</span>
+      </div>
+      <div class="admin-bar-actions">
+        <button type="button" id="toggle-inline-edit-btn" class="admin-pill-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span id="toggle-inline-edit-label">تعديل الأسعار مباشرة</span>
+        </button>
+        <button type="button" id="open-admin-panel-btn" class="admin-pill-btn admin-pill-primary">
+          لوحة الإدارة والأسعار
+        </button>
+        <button type="button" id="admin-logout-btn" class="admin-text-btn">تسجيل خروج</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div id="announcement-bar" class="announcement-bar">
+    <p id="announcement-text">شحن مجاني للطلبات فوق 1,500 ج.م &nbsp;·&nbsp; كل قطعة بتتشغل يدوياً بالطلب خلال 3–5 أيام</p>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="header-right">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="فتح القائمة">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h12"/></svg>
+        </button>
+        <a href="#top" class="brand" id="brand-link">
+          <span class="brand-ar" id="brand-name-display">غُرزة</span>
+          <span class="brand-en" id="brand-sub-display">GHURZA</span>
+        </a>
+      </div>
+
+      <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#collection">التشكيلة</a>
+        <a href="#story">حكايتنا</a>
+        <a href="#reviews">قالوا عنّا</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="search-toggle-btn" aria-label="بحث">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="wishlist-btn" aria-label="المفضلة">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20.5s-7.5-4.7-9.2-9.1C1.4 7.8 3.6 4.5 7 4.5c2 0 3.5 1.1 5 2.9 1.5-1.8 3-2.9 5-2.9 3.4 0 5.6 3.3 4.2 6.9-1.7 4.4-9.2 9.1-9.2 9.1Z"/></svg>
+          <span class="icon-count" id="wishlist-count" hidden>0</span>
+        </button>
+        <button type="button" class="icon-btn account-btn" id="account-btn" aria-label="حسابي وتسجيل الدخول">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+          <span class="account-label" id="account-label">دخول</span>
+        </button>
+        <button type="button" class="icon-btn bag-btn" id="cart-btn" aria-label="حقيبة التسوق">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.1 12.2a1.5 1.5 0 0 1-1.5 1.3H7.6a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/><path d="M8.5 8V6a3.5 3.5 0 0 1 7 0v2"/></svg>
+          <span class="icon-count" id="cart-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Strip -->
+    <div class="search-strip" id="search-strip" hidden>
+      <div class="container search-strip-inner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="search-input" placeholder="دوري على موديل، خامة أو لون (مثال: توت، ميرمية، خيط قطن)..." autocomplete="off" />
+        <button type="button" id="search-close-btn" class="text-link">إغلاق</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay" hidden></div>
+  <aside class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-head">
+      <span class="brand-ar">غُرزة</span>
+      <button type="button" class="icon-btn" id="mobile-nav-close" aria-label="إغلاق">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#collection">التشكيلة</a>
+      <a href="#story">حكايتنا</a>
+      <a href="#reviews">قالوا عنّا</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+      <hr class="hairline" />
+      <button type="button" id="mobile-login-btn" class="mobile-nav-action">تسجيل الدخول / حسابي</button>
+      <button type="button" id="mobile-admin-btn" class="mobile-nav-action">إدارة المتجر وتعديل الأسعار</button>
+    </nav>
+  </aside>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="images/hero.jpg" alt="حقيبة كروشيه قطنية بلون كريمي على رخام دافئ تحت ضوء الصباح" />
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-kicker" id="hero-kicker">إصدار الشتاء الهادئ &nbsp;·&nbsp; شغل يدوي مصري</p>
+          <h1 class="hero-title" id="hero-title">مشغولة بهدوء،<br />عشان تعيش معاكي</h1>
+          <p class="hero-subtitle" id="hero-subtitle">حقائب كروشيه من القطن المصري الطبيعي، بألوان دافئة ومريحة للعين وتفاصيل بسيطة تليق بكل خروجة.</p>
+          <div class="hero-actions">
+            <a href="#collection" class="btn btn-primary">تسوقي التشكيلة</a>
+            <a href="#story" class="btn btn-link">اقرئي حكايتنا</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet Values Strip -->
+    <section class="values-strip">
+      <div class="container values-grid">
+        <div class="value-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M12 3c4 3 7 6.5 7 11a7 7 0 1 1-14 0c0-4.5 3-8 7-11Z"/><path d="M12 10v11"/></svg>
+          <div>
+            <h3>قطن مصري 100%</h3>
+            <p>خيط مجدول ناعم وخفيف، يحافظ على شكل الشنطة بدون ما يترهّل.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg>
+          <div>
+            <h3>بطانة كتان وجيب داخلي</h3>
+            <p>كل قطعة مبطّنة يدوياً بقماش كتان طبيعي وقفل مغناطيسي مخفي.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M3 7h12v10H3zM15 10h4l2 3v4h-6z"/><circle cx="7.5" cy="17.5" r="1.75"/><circle cx="17.5" cy="17.5" r="1.75"/></svg>
+          <div>
+            <h3>دفع عند الاستلام واستبدال</h3>
+            <p>شحن لكل المحافظات مع إمكانية المعاينة عند الاستلام بكل راحة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section id="collection" class="collection-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">المجموعة الحالية</span>
+            <h2 class="section-title">اختاري قطعتك المفضّلة</h2>
+          </div>
+          <p class="section-note">كل موديل متاح بألوان هادئة مختارة، وتقدري تعدّلي الأسعار أو تضيفي موديلات من <button type="button" id="open-admin-inline-link" class="text-link">إدارة المتجر</button>.</p>
+        </div>
+
+        <!-- Inline Admin Hint (only shown when inline edit is active) -->
+        <div id="inline-edit-banner" class="inline-edit-banner" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>وضع تعديل الأسعار مفعّل — اضغطي على سعر أي شنطة لتعديله فوراً وحفظه تلقائياً.</span>
+          <button type="button" id="open-manager-from-banner" class="text-link">تعديل كامل للمنتجات</button>
+        </div>
+
+        <!-- Filter & Sort Bar -->
+        <div class="catalog-toolbar">
+          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="تصنيف الحقائب">
+            <button type="button" class="filter-tab active" data-category="all">الكل</button>
+            <button type="button" class="filter-tab" data-category="tote">توت باج</button>
+            <button type="button" class="filter-tab" data-category="shoulder">كتف وهوبو</button>
+            <button type="button" class="filter-tab" data-category="crossbody">كروس</button>
+            <button type="button" class="filter-tab" data-category="bucket">باكيت</button>
+            <button type="button" class="filter-tab" data-category="custom">طلب خاص</button>
+          </div>
+          <div class="toolbar-right">
+            <span class="results-count" id="results-count">6 قطع</span>
+            <label class="sort-wrap">
+              <span class="sr-only">ترتيب حسب</span>
+              <select id="sort-select" aria-label="ترتيب المنتجات">
+                <option value="featured">الأكثر مبيعاً</option>
+                <option value="price-asc">الأقل سعراً</option>
+                <option value="price-desc">الأعلى سعراً</option>
+                <option value="newest">الأحدث</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="product-grid"></div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state" id="empty-state" hidden>
+          <p>ملقيناش شنطة مطابقة للبحث ده.</p>
+          <button type="button" class="btn btn-outline" id="reset-filters-btn">عرض كل التشكيلة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Story Section -->
+    <section id="story" class="story-section">
+      <div class="container story-grid">
+        <div class="story-media">
+          <img src="images/atelier.jpg" alt="حرفية تنسج حقيبة كروشيه قطنية يدوياً في ضوء النهار" loading="lazy" />
+        </div>
+        <div class="story-copy">
+          <span class="section-eyebrow">حكايتنا</span>
+          <h2 class="section-title">ورشة صغيرة بدأت بفنجان شاي وإبرة خشب</h2>
+          <p>في «غُرزة» مفيش خطوط إنتاج ولا استعجال. كل شنطة بتبتدي بخيط قطن مصري متفرّز باللون اللي يريح العين — كريمي، رمل، طمي هادي، وميرمية — وبتاخد من 12 لـ 24 ساعة شغل يدوي عشان الغرزة تطلع مشدودة ومتقنة.</p>
+          <p>هدفنا إنك لما تمسكي الشنطة تحسي بدفا الشغل اليدوي وفي نفس الوقت تشوفي أناقة بسيطة وعصرية تمشي معاكي من الشغل الصبح لخروجة بالليل.</p>
+          <div class="story-signature">
+            <span class="signature-line">مريم عادل</span>
+            <span class="signature-role">مؤسِّسة الورشة · الزمالك، القاهرة</span>
+          </div>
+          <div class="story-stats">
+            <div>
+              <strong>+420</strong>
+              <span>شنطة وصلت لأصحابها</span>
+            </div>
+            <div>
+              <strong>18 س</strong>
+              <span>متوسط شغل القطعة</span>
+            </div>
+            <div>
+              <strong>4 ألوان</strong>
+              <span>أساسية متاحة دايماً</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet Customer Notes -->
+    <section id="reviews" class="reviews-section">
+      <div class="container">
+        <div class="section-head center-head">
+          <span class="section-eyebrow">تجارب حقيقية</span>
+          <h2 class="section-title">كلام بنعتز بيه من عميلاتنا</h2>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-item">
+            <p class="review-quote">«شنطة نورا أحلى في الحقيقة بمراحل. الغرزة تقيلة ومنظمة والبطانة الكتان خلتها عملية جداً لمستلزمات الشغل.»</p>
+            <div class="review-author">
+              <strong>هدى محمود</strong>
+              <span>المعادي · اشترت توت نورا</span>
+            </div>
+          </article>
+          <article class="review-item">
+            <p class="review-quote">«اللون الطمي في شنطة سلمى هادي وبيليق مع أغلب لبسي الصيفي والشتوي، ووصلتني متغلفة في كيس قماش بريحة لطيفة أوي.»</p>
+            <div class="review-author">
+              <strong>آية شريف</strong>
+              <span>الإسكندرية · اشترت هوبو سلمى</span>
+            </div>
+          </article>
+          <article class="review-item">
+            <p class="review-quote">«طلبت لون خاص لشنطة داليا ومريم بعتتلي صور الخيوط في ضوء النهار قبل ما تبدأ. تعامل راقي وشغل نظيف.»</p>
+            <div class="review-author">
+              <strong>نورهان خالد</strong>
+              <span>مصر الجديدة · طلب خاص</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+      <div class="container faq-wrap">
+        <div class="section-head center-head">
+          <span class="section-eyebrow">معلومات تهمّك</span>
+          <h2 class="section-title">أسئلة متكررة</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>الشنط بتتغسل إزاي من غير ما شكلها يبوظ؟</summary>
+            <p>بتتنضف بسهولة بقطعة قماش قطنية مبللة بمية باردة وصابون لطيف، وتتنشف في مكان جيد التهوية بعيد عن الشمس المباشرة. متدخليش الشنطة الغسالة عشان تحافظ على شدّة الغرزة.</p>
+          </details>
+          <details class="faq-item">
+            <summary>الشحن بياخد وقت قد إيه؟</summary>
+            <p>القطع الجاهزة بتوصل القاهرة والجيزة خلال 2–3 أيام، وباقي المحافظات خلال 3–5 أيام عمل. لو الطلب باللون المخصوص بنحتاج 4–6 أيام لتنفيذه وتغليفه.</p>
+          </details>
+          <details class="faq-item">
+            <summary>ممكن أطلب لون غير المعروض أو أغيّر طول اليد؟</summary>
+            <p>أكيد طبعاً. من خلال منتج «كلاتش داليا — حسب الطلب» أو رسالة على واتساب تقدري تختاري اللون وطول الحزام المناسب ليكي وهنبعتلك صورة الخيط قبل التنفيذ.</p>
+          </details>
+          <details class="faq-item">
+            <summary>إزاي أعدّل الأسعار أو بيانات تسجيل الدخول في المتجر؟</summary>
+            <p>اضغطي على أيقونة الحساب في الأعلى واختاري تبويب «إدارة المتجر»، وبعد تسجيل الدخول بالإيميل وكلمة السر تقدري تعدّلي سعر أي شنطة مباشرة، تضيفي منتجات جديدة، وتغيّري الإيميل وكلمة السر من تبويب «الحساب وشاشة الدخول».</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Band -->
+    <section class="newsletter-section">
+      <div class="container newsletter-inner">
+        <div>
+          <h2>رسالة واحدة في الشهر</h2>
+          <p>بنبعتلك ألوان الإصدار الجديد وخصم بسيط لأول طلب، بدون إزعاج.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" id="newsletter-email" placeholder="بريدك الإلكتروني" required />
+          <button type="submit" class="btn btn-primary">اشتركي</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-ar footer-wordmark" id="footer-brand-name">غُرزة</span>
+        <p>حقائب كروشيه مشغولة يدوياً من القطن المصري في القاهرة، بتفاصيل بسيطة وألوان هادئة.</p>
+      </div>
+      <div>
+        <h4>المتجر</h4>
+        <ul>
+          <li><a href="#collection">كل التشكيلة</a></li>
+          <li><a href="#story">حكايتنا</a></li>
+          <li><a href="#faq">الشحن والعناية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصلي معانا</h4>
+        <ul>
+          <li id="footer-whatsapp">واتساب: <span dir="ltr" class="bidi-ltr">0100 452 8891</span></li>
+          <li id="footer-instagram">إنستجرام: <span dir="ltr" class="bidi-ltr">@ghurza.atelier</span></li>
+          <li id="footer-location">الزمالك، القاهرة</li>
+        </ul>
+      </div>
+      <div>
+        <h4>الحساب والإدارة</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" id="footer-login-btn">تسجيل الدخول</button></li>
+          <li><button type="button" class="footer-link-btn" id="footer-admin-btn">دخول الإدارة وتعديل الأسعار</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 <span id="footer-copy-brand">غُرزة</span> — جميع الحقوق محفوظة.</p>
+      <p>صُنع بحب وهدوء في مصر</p>
+    </div>
+  </footer>
+
+  <!-- ============ PRODUCT DETAIL MODAL ============ -->
+  <div class="modal-backdrop" id="product-modal" hidden>
+    <div class="modal-dialog product-dialog" role="dialog" aria-modal="true" aria-labelledby="pd-title">
+      <button type="button" class="modal-close" data-close-modal="product-modal" aria-label="إغلاق">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="product-detail-grid" id="product-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="drawer" id="cart-drawer" aria-hidden="true" aria-label="حقيبة التسوق">
+    <div class="drawer-head">
+      <h3>حقيبة التسوق <span class="muted" id="drawer-cart-count">(0)</span></h3>
+      <button type="button" class="icon-btn" id="cart-close-btn" aria-label="إغلاق">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="shipping-progress" id="shipping-progress">
+      <p id="shipping-progress-text">أضيفي منتجات بقيمة 1,500 ج.م للشحن المجاني</p>
+      <div class="progress-track"><div class="progress-fill" id="shipping-progress-fill"></div></div>
+    </div>
+    <div class="drawer-body" id="cart-items-body"></div>
+    <div class="drawer-foot" id="cart-foot">
+      <div class="coupon-row">
+        <input type="text" id="coupon-input" placeholder="كود الخصم (جرّبي GHURZA10)" />
+        <button type="button" class="btn btn-outline btn-sm" id="apply-coupon-btn">تطبيق</button>
+      </div>
+      <div class="cart-totals">
+        <div class="total-row"><span>المجموع الفرعي</span><span id="cart-subtotal">0 ج.م</span></div>
+        <div class="total-row discount-row" id="cart-discount-row" hidden><span>الخصم</span><span id="cart-discount">-0 ج.م</span></div>
+        <div class="total-row"><span>الشحن</span><span id="cart-shipping">0 ج.م</span></div>
+        <div class="total-row grand-total"><span>الإجمالي</span><span id="cart-total">0 ج.م</span></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="checkout-start-btn">إتمام الطلب</button>
+    </div>
+  </aside>
+
+  <!-- ============ WISHLIST DRAWER ============ -->
+  <div class="drawer-backdrop" id="wishlist-backdrop" hidden></div>
+  <aside class="drawer" id="wishlist-drawer" aria-hidden="true" aria-label="المفضلة">
+    <div class="drawer-head">
+      <h3>قطعك المفضّلة</h3>
+      <button type="button" class="icon-btn" id="wishlist-close-btn" aria-label="إغلاق">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="wishlist-items-body"></div>
+  </aside>
+
+  <!-- ============ CHECKOUT MODAL ============ -->
+  <div class="modal-backdrop" id="checkout-modal" hidden>
+    <div class="modal-dialog checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button type="button" class="modal-close" data-close-modal="checkout-modal" aria-label="إغلاق">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="checkout-form-view">
+        <h3 id="checkout-title" class="modal-heading">تأكيد الطلب</h3>
+        <p class="modal-sub">املئي بيانات التوصيل وهنكلمك لتأكيد الموعد المناسب ليكي.</p>
+        <form id="checkout-form" class="form-stack">
+          <div class="form-row-2">
+            <label class="field">
+              <span>الاسم بالكامل</span>
+              <input type="text" id="co-name" required placeholder="مثال: سارة محمد" />
+            </label>
+            <label class="field">
+              <span>رقم الموبايل</span>
+              <input type="tel" id="co-phone" required placeholder="010xxxxxxxx" />
+            </label>
+          </div>
+          <div class="form-row-2">
+            <label class="field">
+              <span>المحافظة</span>
+              <select id="co-city">
+                <option>القاهرة</option>
+                <option>الجيزة</option>
+                <option>الإسكندرية</option>
+                <option>المنصورة</option>
+                <option>طنطا</option>
+                <option>أخرى</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>طريقة الدفع</span>
+              <select id="co-payment">
+                <option>الدفع عند الاستلام</option>
+                <option>إنستاباي / تحويل بنكي</option>
+                <option>بطاقة بنكية</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>العنوان بالتفصيل</span>
+            <textarea id="co-address" rows="2" required placeholder="الشارع، رقم العمارة، الشقة..."></textarea>
+          </label>
+          <label class="field">
+            <span>ملاحظة على الطلب (اختياري)</span>
+            <input type="text" id="co-note" placeholder="لون معين أو تغليف كهدية..." />
+          </label>
+          <div class="checkout-summary-line">
+            <span>المطلوب دفعه عند التأكيد</span>
+            <strong id="co-total">0 ج.م</strong>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">تأكيد وإرسال الطلب</button>
+        </form>
+      </div>
+      <div id="checkout-success-view" class="order-success" hidden>
+        <div class="order-success-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h3 class="modal-heading">شكراً لثقتك، طلبك وصلنا</h3>
+        <p class="modal-sub" style="margin-bottom:6px;">هنكلمك خلال اليوم لتأكيد موعد التوصيل المناسب ليكي.</p>
+        <span class="order-code">رقم الطلب: <strong id="co-order-code">#GH-2040</strong></span>
+        <br />
+        <button type="button" class="btn btn-primary" data-close-modal="checkout-modal">العودة للمتجر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ EDITABLE AUTH / LOGIN MODAL ============ -->
+  <div class="modal-backdrop" id="auth-modal" hidden>
+    <div class="modal-dialog auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <button type="button" class="modal-close" data-close-modal="auth-modal" aria-label="إغلاق">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="auth-split">
+        <div class="auth-visual">
+          <img src="images/atelier.jpg" alt="ورشة غُرزة لحقائب الكروشيه اليدوية" />
+          <div class="auth-visual-scrim"></div>
+          <div class="auth-visual-caption">
+            <span class="auth-visual-mark" id="auth-visual-brand">غُرزة</span>
+            <p id="auth-visual-quote">«الأشياء البسيطة المشغولة بحب، دايماً بتفضل قريبة من القلب.»</p>
+          </div>
+        </div>
+        <div class="auth-form-pane">
+          <div id="auth-forms-view">
+            <h3 id="auth-modal-title" class="auth-title">أهلاً بعودتك</h3>
+            <p id="auth-modal-subtitle" class="auth-subtitle">سجّلي دخولك لمتابعة طلباتك ومفضّلتك، أو للدخول لإدارة المتجر.</p>
+
+            <div class="auth-tabs" role="tablist">
+              <button type="button" class="auth-tab active" data-auth-tab="customer">حسابي</button>
+              <button type="button" class="auth-tab" data-auth-tab="register">حساب جديد</button>
+              <button type="button" class="auth-tab" data-auth-tab="admin">إدارة المتجر</button>
+            </div>
+
+            <!-- Customer Login -->
+            <form id="login-customer-form" class="auth-form form-stack" novalidate>
+              <label class="field">
+                <span>البريد الإلكتروني</span>
+                <input type="email" id="cust-email" required placeholder="name@example.com" autocomplete="email" />
+              </label>
+              <label class="field">
+                <span>كلمة السر</span>
+                <div class="password-wrap">
+                  <input type="password" id="cust-password" required placeholder="••••••••" autocomplete="current-password" />
+                  <button type="button" class="pw-toggle" data-toggle-pw="cust-password" aria-label="إظهار كلمة السر">إظهار</button>
+                </div>
+              </label>
+              <div class="auth-meta-row">
+                <label class="check-row"><input type="checkbox" id="cust-remember" checked /> <span>تذكّريني</span></label>
+                <button type="button" class="text-link" id="forgot-pw-btn">نسيت كلمة السر؟</button>
+              </div>
+              <p class="form-error" id="cust-login-error" hidden></p>
+              <button type="submit" id="cust-login-submit-btn" class="btn btn-primary btn-block">تسجيل الدخول</button>
+            </form>
+
+            <!-- Register -->
+            <form id="register-form" class="auth-form form-stack" hidden>
+              <label class="field">
+                <span>الاسم</span>
+                <input type="text" id="reg-name" required placeholder="اسمك الجميل" />
+              </label>
+              <label class="field">
+                <span>البريد الإلكتروني</span>
+                <input type="email" id="reg-email" required placeholder="name@example.com" autocomplete="email" />
+              </label>
+              <label class="field">
+                <span>كلمة السر</span>
+                <div class="password-wrap">
+                  <input type="password" id="reg-password" required minlength="6" placeholder="6 أحرف أو أكثر" autocomplete="new-password" />
+                  <button type="button" class="pw-toggle" data-toggle-pw="reg-password" aria-label="إظهار كلمة السر">إظهار</button>
+                </div>
+              </label>
+              <p class="form-error" id="reg-error" hidden></p>
+              <button type="submit" class="btn btn-primary btn-block">إنشاء الحساب</button>
+            </form>
+
+            <!-- Admin Login -->
+            <form id="login-admin-form" class="auth-form form-stack" novalidate hidden>
+              <label class="field">
+                <span>بريد صاحبة المتجر</span>
+                <input type="email" id="admin-login-email" required placeholder="admin@ghurza.shop" autocomplete="username" />
+              </label>
+              <label class="field">
+                <span>كلمة السر</span>
+                <div class="password-wrap">
+                  <input type="password" id="admin-login-password" required placeholder="••••••••" autocomplete="current-password" />
+                  <button type="button" class="pw-toggle" data-toggle-pw="admin-login-password" aria-label="إظهار كلمة السر">إظهار</button>
+                </div>
+              </label>
+              <div class="demo-cred-box" id="demo-cred-box">
+                <div>
+                  <span class="demo-cred-title">بيانات الدخول الافتراضية (تقدري تعدّليها بعد الدخول)</span>
+                  <div class="demo-cred-values">
+                    <code id="demo-email-hint">admin@ghurza.shop</code>
+                    <span>·</span>
+                    <code id="demo-pw-hint">Ghurza2026</code>
+                  </div>
+                </div>
+                <button type="button" class="text-link" id="fill-demo-btn">تعبئة تلقائية</button>
+              </div>
+              <p class="form-error" id="admin-login-error" hidden></p>
+              <button type="button" id="admin-login-submit-btn" class="btn btn-primary btn-block">دخول إلى لوحة الإدارة</button>
+            </form>
+          </div>
+
+          <!-- Logged-in Customer Profile View -->
+          <div id="customer-profile-view" hidden>
+            <h3 class="auth-title">مرحباً، <span id="profile-greeting-name">صديقتنا</span></h3>
+            <p class="auth-subtitle">تقدري تعدّلي بيانات حسابك أو كلمة السر في أي وقت.</p>
+            <form id="profile-edit-form" class="form-stack">
+              <label class="field">
+                <span>الاسم</span>
+                <input type="text" id="prof-name" required />
+              </label>
+              <label class="field">
+                <span>البريد الإلكتروني</span>
+                <input type="email" id="prof-email" required />
+              </label>
+              <label class="field">
+                <span>كلمة سر جديدة (اختياري)</span>
+                <input type="password" id="prof-new-pw" placeholder="اتركيها فارغة بدون تغيير" />
+              </label>
+              <button type="submit" class="btn btn-primary btn-block">حفظ التعديلات</button>
+            </form>
+            <div class="profile-footer-actions">
+              <button type="button" class="text-link" id="customer-logout-btn">تسجيل الخروج</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ADMIN STORE & PRICE MANAGER MODAL ============ -->
+  <div class="modal-backdrop" id="admin-modal" hidden>
+    <div class="modal-dialog admin-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+      <div class="admin-modal-head">
+        <div>
+          <span class="section-eyebrow">لوحة صاحبة المتجر</span>
+          <h3 id="admin-modal-title">إدارة الأسعار، المنتجات وبيانات الدخول</h3>
+        </div>
+        <button type="button" class="modal-close static-close" data-close-modal="admin-modal" aria-label="إغلاق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-admin-tab="prices">الأسعار والمنتجات</button>
+        <button type="button" class="admin-tab" data-admin-tab="orders">الطلبات <span id="orders-badge" class="mini-badge">0</span></button>
+        <button type="button" class="admin-tab" data-admin-tab="settings">إعدادات المتجر</button>
+        <button type="button" class="admin-tab" data-admin-tab="credentials">الحساب وشاشة الدخول</button>
+      </div>
+
+      <div class="admin-modal-body">
+        <!-- Tab 1: Prices & Products -->
+        <div class="admin-pane" data-admin-pane="prices">
+          <div class="pane-head">
+            <p>عدّلي سعر أي حقيبة أو السعر قبل الخصم أو المخزون، التعديلات بتتحفظ تلقائياً وبتبان في المتجر فوراً.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="add-product-toggle-btn">+ إضافة حقيبة جديدة</button>
+          </div>
+
+          <form id="new-product-form" class="new-product-card form-stack" hidden>
+            <h4>بيانات الحقيبة الجديدة</h4>
+            <div class="form-row-3">
+              <label class="field"><span>اسم الحقيبة</span><input type="text" id="np-name" required placeholder="مثال: شنطة فريدة ميني" /></label>
+              <label class="field"><span>التصنيف</span>
+                <select id="np-cat">
+                  <option value="tote">توت باج</option>
+                  <option value="shoulder">كتف وهوبو</option>
+                  <option value="crossbody">كروس</option>
+                  <option value="bucket">باكيت</option>
+                  <option value="custom">طلب خاص</option>
+                </select>
+              </label>
+              <label class="field"><span>السعر</span><input type="number" id="np-price" min="1" required placeholder="950" /></label>
+            </div>
+            <div class="form-row-3">
+              <label class="field"><span>السعر قبل الخصم (اختياري)</span><input type="number" id="np-old-price" min="0" placeholder="1150" /></label>
+              <label class="field"><span>المخزون</span><input type="number" id="np-stock" min="0" value="5" /></label>
+              <label class="field"><span>صورة من المعرض</span>
+                <select id="np-image">
+                  <option value="images/bag_nora.jpg">توت كريمي</option>
+                  <option value="images/bag_salma.jpg">هوبو طمي</option>
+                  <option value="images/bag_yasmin.jpg">باكيت ميرمية</option>
+                  <option value="images/bag_layla.jpg">كروس رملي</option>
+                  <option value="images/bag_reem.jpg">توت صيفي مفرّغ</option>
+                  <option value="images/bag_dalia.jpg">كلاتش حسب الطلب</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label class="field"><span>أو ارفعي صورة من جهازك (اختياري)</span><input type="file" id="np-image-file" accept="image/*" /></label>
+              <label class="field"><span>وصف مختصر</span><input type="text" id="np-desc" required placeholder="خامة القطن والمقاس وطبيعة الاستخدام..." /></label>
+            </div>
+            <div class="form-actions-inline">
+              <button type="submit" class="btn btn-primary btn-sm">إضافة للمتجر</button>
+              <button type="button" class="btn btn-outline btn-sm" id="cancel-new-product-btn">إلغاء</button>
+            </div>
+          </form>
+
+          <div class="admin-products-list" id="admin-products-list"></div>
+        </div>
+
+        <!-- Tab 2: Orders -->
+        <div class="admin-pane" data-admin-pane="orders" hidden>
+          <p class="pane-desc">كل الطلبات اللي تمت من صفحة الدفع بتظهر هنا وتقدري تغيّري حالتها.</p>
+          <div id="admin-orders-list"></div>
+        </div>
+
+        <!-- Tab 3: Store Settings -->
+        <div class="admin-pane" data-admin-pane="settings" hidden>
+          <form id="store-settings-form" class="form-stack">
+            <div class="form-row-2">
+              <label class="field"><span>اسم المتجر (عربي)</span><input type="text" id="set-brand-ar" required /></label>
+              <label class="field"><span>الاسم اللاتيني الصغير</span><input type="text" id="set-brand-en" /></label>
+            </div>
+            <label class="field"><span>شريط الإعلان العلوي</span><input type="text" id="set-announcement" /></label>
+            <div class="form-row-2">
+              <label class="field"><span>عنوان الواجهة الرئيسية</span><input type="text" id="set-hero-title" /></label>
+              <label class="field"><span>وصف الواجهة</span><input type="text" id="set-hero-subtitle" /></label>
+            </div>
+            <div class="form-row-3">
+              <label class="field"><span>العملة</span>
+                <select id="set-currency">
+                  <option value="ج.م">ج.م (جنيه مصري)</option>
+                  <option value="ر.س">ر.س (ريال سعودي)</option>
+                  <option value="د.إ">د.إ (درهم إماراتي)</option>
+                  <option value="$">$ (دولار)</option>
+                </select>
+              </label>
+              <label class="field"><span>تكلفة الشحن</span><input type="number" id="set-shipping" min="0" /></label>
+              <label class="field"><span>حد الشحن المجاني</span><input type="number" id="set-free-ship" min="0" /></label>
+            </div>
+            <div class="form-row-3">
+              <label class="field"><span>كود الخصم</span><input type="text" id="set-coupon-code" /></label>
+              <label class="field"><span>نسبة الخصم (%)</span><input type="number" id="set-coupon-pct" min="0" max="90" /></label>
+              <label class="field"><span>رقم واتساب</span><input type="text" id="set-whatsapp" /></label>
+            </div>
+            <div class="form-row-2">
+              <label class="field"><span>حساب إنستجرام</span><input type="text" id="set-instagram" /></label>
+              <label class="field"><span>العنوان / المدينة</span><input type="text" id="set-location" /></label>
+            </div>
+            <button type="submit" class="btn btn-primary">حفظ إعدادات المتجر</button>
+          </form>
+        </div>
+
+        <!-- Tab 4: Login Credentials & Auth Copy -->
+        <div class="admin-pane" data-admin-pane="credentials" hidden>
+          <form id="credentials-form" class="form-stack">
+            <h4>بيانات دخول الإدارة</h4>
+            <div class="form-row-3">
+              <label class="field"><span>الاسم الظاهر</span><input type="text" id="cred-name" required /></label>
+              <label class="field"><span>الإيميل الجديد</span><input type="email" id="cred-email" required /></label>
+              <label class="field"><span>كلمة السر الجديدة</span><input type="text" id="cred-password" required minlength="6" /></label>
+            </div>
+            <hr class="hairline" />
+            <h4>تخصيص نصوص شاشة تسجيل الدخول</h4>
+            <div class="form-row-2">
+              <label class="field"><span>عنوان الترحيب</span><input type="text" id="cred-auth-title" /></label>
+              <label class="field"><span>النص الفرعي</span><input type="text" id="cred-auth-sub" /></label>
+            </div>
+            <label class="field"><span>العبارة المطبوعة فوق صورة شاشة الدخول</span><input type="text" id="cred-auth-quote" /></label>
+            <div class="form-actions-inline">
+              <button type="submit" class="btn btn-primary">حفظ بيانات الدخول والشاشة</button>
+              <button type="button" class="btn btn-outline" id="reset-all-btn">استعادة الوضع الافتراضي</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
