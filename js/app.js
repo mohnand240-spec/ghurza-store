@@ -33,9 +33,34 @@
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      return true;
     } catch {
-      // Storage quota fallback silently ignored
+      showToast('امتلأت مساحة حفظ المتصفح — جرّبي صورة أصغر أو ارفعيها في مجلد images على GitHub');
+      return false;
     }
+  }
+
+  function compressImageFile(file, maxW, quality, callback) {
+    if (!file) return;
+    if (!file.type || !file.type.startsWith('image/')) {
+      showToast('اختاري ملف صورة صحيح (JPG أو PNG أو WebP)');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxW / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        callback(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => showToast('تعذّر قراءة الصورة، جرّبي صورة تانية');
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
   }
 
   function esc(str) {
@@ -58,7 +83,7 @@
     el.textContent = msg;
     el.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { el.hidden = true; }, 2900);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
   }
 
   const CATEGORY_LABELS = {
@@ -81,6 +106,15 @@
     document.getElementById('hero-kicker').textContent = s.heroKicker;
     document.getElementById('hero-title').innerHTML = esc(s.heroTitle).replace(/\n/g, '<br />');
     document.getElementById('hero-subtitle').textContent = s.heroSubtitle;
+    const heroImgEl = document.getElementById('hero-img-el');
+    if (heroImgEl && s.heroImage) heroImgEl.src = s.heroImage;
+    else if (heroImgEl) heroImgEl.src = 'images/hero.jpg';
+    const storyImgEl = document.getElementById('story-img-el');
+    if (storyImgEl && s.storyImage) storyImgEl.src = s.storyImage;
+    else if (storyImgEl) storyImgEl.src = 'images/atelier.jpg';
+    const authVisualImg = document.getElementById('auth-visual-img');
+    if (authVisualImg && s.storyImage) authVisualImg.src = s.storyImage;
+    else if (authVisualImg) authVisualImg.src = 'images/atelier.jpg';
     document.getElementById('footer-whatsapp').innerHTML = `واتساب: <span dir="ltr" class="bidi-ltr">${esc(s.whatsapp)}</span>`;
     document.getElementById('footer-instagram').innerHTML = `إنستجرام: <span dir="ltr" class="bidi-ltr">${esc(s.instagram)}</span>`;
     document.getElementById('footer-location').textContent = s.location;
@@ -403,7 +437,12 @@
     const listEl = document.getElementById('admin-products-list');
     listEl.innerHTML = state.products.map(p => `
       <form class="admin-prod-row" data-admin-prod-form="${esc(p.id)}">
-        <img src="${esc(p.image)}" alt="${esc(p.name)}" />
+        <div class="admin-prod-thumb">
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" />
+          <label class="change-photo-btn">تغيير الصورة
+            <input type="file" accept="image/*" hidden data-change-product-image="${esc(p.id)}" />
+          </label>
+        </div>
         <label>اسم الحقيبة
           <input type="text" name="name" value="${esc(p.name)}" required />
         </label>
@@ -462,6 +501,8 @@
     document.getElementById('set-whatsapp').value = s.whatsapp;
     document.getElementById('set-instagram').value = s.instagram;
     document.getElementById('set-location').value = s.location;
+    document.getElementById('set-hero-preview').src = s.heroImage || 'images/hero.jpg';
+    document.getElementById('set-story-preview').src = s.storyImage || 'images/atelier.jpg';
 
     document.getElementById('cred-name').value = state.adminCreds.name;
     document.getElementById('cred-email').value = state.adminCreds.email;
@@ -1036,6 +1077,26 @@
       showToast(`تم حفظ تعديلات «${prod.name}»`);
     });
 
+    // Change Image on Any Existing Product
+    document.getElementById('admin-products-list').addEventListener('change', e => {
+      const input = e.target.closest('[data-change-product-image]');
+      if (!input || !input.files || !input.files[0]) return;
+      const id = input.dataset.changeProductImage;
+      const prod = state.products.find(p => p.id === id);
+      if (!prod) return;
+      compressImageFile(input.files[0], 640, 0.78, dataUrl => {
+        const prev = prod.image;
+        prod.image = dataUrl;
+        if (saveState()) {
+          renderAdminProducts();
+          refreshAll();
+          showToast(`تم تغيير صورة «${prod.name}»`);
+        } else {
+          prod.image = prev;
+        }
+      });
+    });
+
     // Add New Product
     document.getElementById('add-product-toggle-btn').addEventListener('click', () => {
       const form = document.getElementById('new-product-form');
@@ -1046,25 +1107,23 @@
     });
     let uploadedImageData = '';
     const imageFileInput = document.getElementById('np-image-file');
+    const npImageSelect = document.getElementById('np-image');
+    const npPreview = document.getElementById('np-image-preview');
+    npImageSelect.addEventListener('change', () => {
+      if (!uploadedImageData) npPreview.src = npImageSelect.value;
+    });
     imageFileInput.addEventListener('change', e => {
       const file = e.target.files && e.target.files[0];
-      if (!file) { uploadedImageData = ''; return; }
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const maxW = 560;
-          const scale = Math.min(1, maxW / img.width);
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          uploadedImageData = canvas.toDataURL('image/jpeg', 0.75);
-          showToast('تم تجهيز صورة الحقيبة');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+      if (!file) {
+        uploadedImageData = '';
+        npPreview.src = npImageSelect.value;
+        return;
+      }
+      compressImageFile(file, 640, 0.78, dataUrl => {
+        uploadedImageData = dataUrl;
+        npPreview.src = dataUrl;
+        showToast('تم تجهيز صورة الحقيبة');
+      });
     });
 
     document.getElementById('new-product-form').addEventListener('submit', e => {
@@ -1085,7 +1144,7 @@
         hours: '15 ساعة شغل يدوي',
         lining: 'كتان طبيعي',
         desc: document.getElementById('np-desc').value.trim(),
-        image: uploadedImageData || document.getElementById('np-image').value,
+        image: uploadedImageData || npImageSelect.value,
         featured: 99,
         createdAt: Date.now(),
         colors: [
@@ -1094,13 +1153,63 @@
         ],
       };
       state.products.unshift(newProd);
-      saveState();
+      if (!saveState()) {
+        state.products.shift();
+        return;
+      }
       uploadedImageData = '';
       e.target.reset();
+      npPreview.src = npImageSelect.value;
       e.target.hidden = true;
       renderAdminProducts();
       refreshAll();
       showToast(`تمت إضافة «${newProd.name}» للمتجر`);
+    });
+
+    // Hero & Story Custom Image Uploads in Store Settings
+    document.getElementById('set-hero-file').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 1100, 0.76, dataUrl => {
+        const prev = state.settings.heroImage;
+        state.settings.heroImage = dataUrl;
+        if (saveState()) {
+          document.getElementById('set-hero-preview').src = dataUrl;
+          applyBranding();
+          showToast('تم تحديث صورة الواجهة الرئيسية');
+        } else {
+          state.settings.heroImage = prev;
+        }
+      });
+    });
+    document.getElementById('reset-hero-img-btn').addEventListener('click', () => {
+      delete state.settings.heroImage;
+      saveState();
+      document.getElementById('set-hero-preview').src = 'images/hero.jpg';
+      applyBranding();
+      showToast('تمت استعادة صورة البانر الأصلية');
+    });
+    document.getElementById('set-story-file').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 760, 0.76, dataUrl => {
+        const prev = state.settings.storyImage;
+        state.settings.storyImage = dataUrl;
+        if (saveState()) {
+          document.getElementById('set-story-preview').src = dataUrl;
+          applyBranding();
+          showToast('تم تحديث صورة «حكايتنا» وشاشة الدخول');
+        } else {
+          state.settings.storyImage = prev;
+        }
+      });
+    });
+    document.getElementById('reset-story-img-btn').addEventListener('click', () => {
+      delete state.settings.storyImage;
+      saveState();
+      document.getElementById('set-story-preview').src = 'images/atelier.jpg';
+      applyBranding();
+      showToast('تمت استعادة صورة الورشة الأصلية');
     });
 
     // Order Status Update

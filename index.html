@@ -110,7 +110,7 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-media">
-        <img src="images/hero.jpg" alt="حقيبة كروشيه قطنية بلون كريمي على رخام دافئ تحت ضوء الصباح" />
+        <img id="hero-img-el" src="images/hero.jpg" alt="حقيبة كروشيه قطنية بلون كريمي على رخام دافئ تحت ضوء الصباح" />
         <div class="hero-scrim"></div>
       </div>
       <div class="container">
@@ -210,7 +210,7 @@
     <section id="story" class="story-section">
       <div class="container story-grid">
         <div class="story-media">
-          <img src="images/atelier.jpg" alt="حرفية تنسج حقيبة كروشيه قطنية يدوياً في ضوء النهار" loading="lazy" />
+          <img id="story-img-el" src="images/atelier.jpg" alt="حرفية تنسج حقيبة كروشيه قطنية يدوياً في ضوء النهار" loading="lazy" />
         </div>
         <div class="story-copy">
           <span class="section-eyebrow">حكايتنا</span>
@@ -480,7 +480,7 @@
       </button>
       <div class="auth-split">
         <div class="auth-visual">
-          <img src="images/atelier.jpg" alt="ورشة غُرزة لحقائب الكروشيه اليدوية" />
+          <img id="auth-visual-img" src="images/atelier.jpg" alt="ورشة غُرزة لحقائب الكروشيه اليدوية" />
           <div class="auth-visual-scrim"></div>
           <div class="auth-visual-caption">
             <span class="auth-visual-mark" id="auth-visual-brand">غُرزة</span>
@@ -655,7 +655,12 @@
               </label>
             </div>
             <div class="form-row-2">
-              <label class="field"><span>أو ارفعي صورة من جهازك (اختياري)</span><input type="file" id="np-image-file" accept="image/*" /></label>
+              <label class="field"><span>أو ارفعي صورة من جهازك (اختياري)</span>
+                <div class="upload-preview-row">
+                  <img id="np-image-preview" class="upload-preview-thumb" src="images/bag_nora.jpg" alt="معاينة الصورة" />
+                  <input type="file" id="np-image-file" accept="image/*" />
+                </div>
+              </label>
               <label class="field"><span>وصف مختصر</span><input type="text" id="np-desc" required placeholder="خامة القطن والمقاس وطبيعة الاستخدام..." /></label>
             </div>
             <div class="form-actions-inline">
@@ -684,6 +689,28 @@
             <div class="form-row-2">
               <label class="field"><span>عنوان الواجهة الرئيسية</span><input type="text" id="set-hero-title" /></label>
               <label class="field"><span>وصف الواجهة</span><input type="text" id="set-hero-subtitle" /></label>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <span>صورة الواجهة الرئيسية (البانر)</span>
+                <div class="settings-upload-box">
+                  <img id="set-hero-preview" class="settings-upload-thumb" src="images/hero.jpg" alt="معاينة البانر" />
+                  <label class="btn btn-outline btn-sm">اختاري صورة
+                    <input type="file" id="set-hero-file" accept="image/*" hidden />
+                  </label>
+                  <button type="button" class="text-link" id="reset-hero-img-btn">استعادة الأصلية</button>
+                </div>
+              </div>
+              <div class="field">
+                <span>صورة قسم «حكايتنا» وشاشة الدخول</span>
+                <div class="settings-upload-box">
+                  <img id="set-story-preview" class="settings-upload-thumb portrait" src="images/atelier.jpg" alt="معاينة صورة الورشة" />
+                  <label class="btn btn-outline btn-sm">اختاري صورة
+                    <input type="file" id="set-story-file" accept="image/*" hidden />
+                  </label>
+                  <button type="button" class="text-link" id="reset-story-img-btn">استعادة الأصلية</button>
+                </div>
+              </div>
             </div>
             <div class="form-row-3">
               <label class="field"><span>العملة</span>

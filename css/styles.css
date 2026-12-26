@@ -2022,7 +2022,7 @@ section[id],
 
 .admin-prod-row {
   display: grid;
-  grid-template-columns: 60px 1.2fr 0.75fr 0.75fr 0.55fr auto;
+  grid-template-columns: 74px 1.2fr 0.72fr 0.72fr 0.52fr auto;
   gap: 12px;
   align-items: end;
   background: var(--card);
@@ -2031,14 +2031,85 @@ section[id],
   padding: 12px;
 }
 
-.admin-prod-row img {
-  width: 60px;
-  height: 76px;
-  object-fit: cover;
-  border-radius: 3px;
+.admin-prod-thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
 }
 
-.admin-prod-row label {
+.admin-prod-row img {
+  width: 68px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--surface);
+}
+
+.change-photo-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: 3px;
+  border: 1px dashed var(--line-strong);
+  background: var(--bg);
+  color: var(--accent-hover);
+  font-size: 0.68rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.change-photo-btn:hover {
+  background: var(--rose-soft);
+  border-color: var(--accent);
+}
+
+.upload-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.upload-preview-thumb {
+  width: 46px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.settings-upload-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+
+.settings-upload-thumb {
+  width: 68px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.settings-upload-thumb.portrait {
+  width: 46px;
+  height: 60px;
+}
+
+.admin-prod-row > label {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -2227,7 +2298,7 @@ section[id],
     padding: 46px 18px 24px;
   }
   .admin-prod-row {
-    grid-template-columns: 56px 1fr;
+    grid-template-columns: 74px 1fr;
     gap: 10px;
   }
   .admin-prod-row > label:nth-of-type(1) {
