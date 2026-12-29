@@ -234,7 +234,7 @@
     return list;
   }
 
-  function renderProductCardHtml(p, isInlineEdit = false) {
+  function renderProductCardHtml(p, isInlineEdit = false, idx = 0) {
     const saved = state.wishlist.includes(p.id);
     const colors = p.colors && p.colors.length ? p.colors : [{ name: 'كريمي', hex: '#E8E1D3' }];
     const cIdx = selectedColors[p.id] ?? 0;
@@ -248,7 +248,7 @@
     return `
       <article class="product-card" data-id="${esc(p.id)}">
         <div class="product-media" data-open-pdp="${esc(p.id)}">
-          <img data-media-ref="${esc(p.image)}" src="${esc(p.image.startsWith('idb://') ? 'images/bag_nora.jpg' : p.image)}" alt="${esc(prodDisplayName(p))}" loading="lazy" decoding="async" />
+          <img data-media-ref="${esc(p.image)}" src="${esc(p.image.startsWith('idb://') ? 'images/bag_nora.jpg' : p.image)}" alt="${esc(prodDisplayName(p))}" ${idx >= 6 ? 'loading="lazy"' : ''} decoding="async" />
           <div class="product-badges">
             ${p.tag ? `<span class="product-tag ${p.tagTone === 'accent' ? 'accent' : ''}">${esc(p.tag)}</span>` : ''}
             ${hasVideo ? `<span class="product-tag media-pill">▶ فيديو</span>` : ''}
@@ -296,7 +296,7 @@
     document.getElementById('results-count').textContent = state.lang === 'en' ? `${list.length} pieces` : `${list.length} قطعة`;
     if (!list.length) { grid.innerHTML = ''; empty.hidden = false; return; }
     empty.hidden = true;
-    grid.innerHTML = list.map(p => renderProductCardHtml(p, isInlineEdit)).join('');
+    grid.innerHTML = list.map((p, idx) => renderProductCardHtml(p, isInlineEdit, idx)).join('');
     hydrateMediaElements(grid);
   }
 
